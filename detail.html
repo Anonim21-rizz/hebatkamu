@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Material - Geopedia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">GEO<span style="color:#fff">PEDIA</span></a>
+                <a href="index.html#materials" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Kembali</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" style="opacity: 0; transition: opacity 0.5s ease;">
+        <section class="detail-header" id="hero-bg">
+            <div class="container">
+                <div class="header-content">
+                    <div class="scientific-name" id="sci-name">LOADING...</div>
+                    <h1 class="material-title" id="page-title">Loading...</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="main-info">
+                        <h2>Deskripsi</h2>
+                        <p id="desc">...</p>
+
+                        <h2>Pembentukan</h2>
+                        <p id="formation">...</p>
+
+                        <h2>Kegunaan</h2>
+                        <p id="uses">...</p>
+                    </div>
+
+                    <aside>
+                        <div class="sidebar-box">
+                            <h3><i class="fas fa-lightbulb"></i> Fakta Menarik</h3>
+                            <ul class="fact-list" id="facts-list">
+                                <!-- Facts injected here -->
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script type="module">
+        import materials from './data.js';
+
+        // Get ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const materialId = urlParams.get('id');
+
+        // Find data
+        const data = materials.find(m => m.id === materialId);
+
+        if (!data) {
+            window.location.href = 'index.html'; // Redirect if Not Found
+        } else {
+            // Populate DOM
+            document.title = `${data.title} - Geopedia`;
+            document.getElementById('page-title').textContent = data.title;
+            document.getElementById('sci-name').textContent = data.scientificName;
+            document.getElementById('desc').textContent = data.description;
+            document.getElementById('formation').textContent = data.formation;
+            document.getElementById('uses').textContent = data.uses;
+
+            // Set Hero Background
+            const heroEl = document.getElementById('hero-bg');
+            heroEl.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.3), var(--bg-color)), url('${data.image}')`;
+
+            // Populate Facts
+            const factsContainer = document.getElementById('facts-list');
+            data.facts.forEach(fact => {
+                const li = document.createElement('li');
+                li.innerText = fact;
+                factsContainer.appendChild(li);
+            });
+
+            // Show content with fade in
+            document.getElementById('main-content').style.opacity = '1';
+        }
+    </script>
+</body>
+
+</html>

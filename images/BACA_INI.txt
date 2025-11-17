@@ -1,0 +1,65 @@
+CARA MEMASUKKAN GAMBAR:
+
+1. Cari gambar di Google untuk setiap material.
+2. Simpan gambar ke folder ini.
+3. Ubah nama file gambar (Rename) agar SAMA PERSIS dengan daftar ini (Harus file .jpg):
+
+DAFTAR NAMA FILE (Total 50):
+
+- hero_bg.jpg      (Background utama)
+
+--- Existing ---
+- Granite.jpg
+- Limestone.jpg
+- Marble.jpg
+- Gold.jpg
+- Quartz.jpg
+- Diamond.jpg
+- Obsidian.jpg
+- Slate.jpg
+- Sandstone.jpg
+- Amethyst.jpg
+- Emerald.jpg
+- Ruby.jpg
+- Sapphire.jpg
+- Coal.jpg
+- Pumice.jpg
+- Basalt.jpg
+- Gypsum.jpg
+- Talc.jpg
+- Magnetite.jpg
+- Sulfur.jpg
+
+--- 30 MATERIAL BARU ---
+- Agate.jpg        (Akik)
+- Jasper.jpg
+- Opal.jpg         (Kalimaya)
+- Turquoise.jpg    (Pirus)
+- Malachite.jpg
+- Azurite.jpg
+- Moonstone.jpg    (Biduri Laut)
+- Sunstone.jpg     (Biduri Surya)
+- Peridot.jpg
+- Topaz.jpg
+- Garnet.jpg       (Delima)
+- Tourmaline.jpg
+- LapisLazuli.jpg
+- Aquamarine.jpg
+- Jade.jpg         (Giok)
+- Hematite.jpg     (Batu Besi)
+- Pyrite.jpg
+- Galena.jpg
+- Bauxite.jpg      (Bauksit)
+- Fluorite.jpg
+- Calcite.jpg      (Kalsit)
+- Mica.jpg         (Mika)
+- Feldspar.jpg
+- Graphite.jpg     (Grafit)
+- Kaolinite.jpg    (Kaolin)
+- Rhyolite.jpg     (Riolit)
+- Andesite.jpg     (Andesit)
+- Diorite.jpg      (Diorit)
+- Gabbro.jpg       (Gabro)
+
+Total ada 50 Item Material + 1 Hero Background.
+Semangat mencarinya! :)

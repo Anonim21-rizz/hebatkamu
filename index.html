@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pelajari berbagai macam material bumi seperti batuan dan mineral.">
+    <title>Material Bumi - Ensiklopedia Geologi Interaktif</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">GEO<span style="color:#fff">PEDIA</span></div>
+                <div class="nav-links">
+                    <a href="#materials" class="btn btn-primary">Jelajahi</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Jelajahi Kekayaan <br><span style="color: var(--accent-gold);">Material Bumi</span></h1>
+                <p>Temukan keindahan dan sains di balik batuan, mineral, dan elemen pembentuk planet kita dalam tampilan
+                    visual yang memukau.</p>
+                <a href="#materials" class="btn btn-primary">Mulai Ekspedisi <i class="fas fa-arrow-down"
+                        style="margin-left: 8px;"></i></a>
+            </div>
+        </section>
+
+        <!-- Dynamic Grid Section -->
+        <section id="materials" class="materials-grid">
+            <div class="container">
+                <h2 class="section-title">Koleksi Material</h2>
+                <div class="grid" id="materials-container">
+                    <!-- Cards will be injected here by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+    <script type="module">
+        import materials from './data.js';
+
+        const container = document.getElementById('materials-container');
+
+        materials.forEach(material => {
+            const card = document.createElement('a');
+            card.href = `detail.html?id=${material.id}`;
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="card-image-wrapper">
+                    <img src="${material.image}" alt="${material.title}" class="card-image" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">${material.title}</h3>
+                    <p class="card-excerpt">${material.scientificName}</p>
+                    <span class="card-link">Pelajari Selengkapnya <i class="fas fa-arrow-right"></i></span>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
